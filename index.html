@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen 3</title>
+</head>
+
+<body>
+    <header>
+        <div class="logo">aqui el lofo</div>
+        <nav>
+            <ul>
+                <li><a href="#">Productos</a></li>
+                <li><a href="#">Soluciones</a></li>
+                <li><a href="#">Comunidad</a></li>
+                <li><a href="#">Recursos</a></li>
+                <li><a href="#">Precios</a></li>
+                <li><a href="#">Contactos</a></li>
+                <li><a href="#">Enlace</a></li>
+            </ul>
+        </nav>
+        <div class="botones-header">
+            <button class="btn-signin">Iniciar Sesión</button>
+            <button class="btn-registrarse">Registrarse</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Titulo</h1>
+        <p>Subtitulo</p>
+    </section>
+
+    <section class="seccion-formularios">
+        <div class="formulario" id="form-usuarios">
+            <h3>Usuarios</h3>
+
+            <div class="campo">
+                <label>Nombre</label>
+                <input type="text" id="nombre-usuario">
+            </div>
+
+            <div class="campo-botones">
+                <div class="campo">
+                    <label>Descripción</label>
+                    <input type="text" id="descripcion-usuario">
+                </div>
+                <div class="botones-form">
+                    <button class="btn-agregar" id="agregar-usuario">Agregar</button>
+                    <button class="btn-borrar" type="reset">Borrar</button>
+                </div>
+            </div>
+
+            <!-- 🔽 contenedor scroll -->
+            <div class="tabla-wrapper">
+                <div class="tabla-tareas" id="tabla-usuarios">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="divisor"></div>
+            <button class="btn-guardar" id="guardar-usuario">GUARDAR</button>
+        </div>
+
+        <div class="formulario" id="form-tareas">
+            <h3>Tareas</h3>
+            <div class="campo">
+                <label>Título</label>
+                <input type="text" id="titulo-tarea" placeholder="titulo">
+            </div>
+            <div class="campo">
+                <label>Descripción</label>
+                <input type="text" id="descripcion-tarea" value="aqui la descripcion del usuario">
+            </div>
+            <div class="campo">
+                <label>Usuario</label>
+                <select id="usuario-tarea"></select>
+            </div>
+            <button class="btn-agregar-grande" id="agregar-tarea">AGREGAR</button>
+        </div>
+    </section>
+
+
+    <section class="tabs">
+        <button>Mensual</button>
+        <button>Anual</button>
+        <button>Ninguno</button>
+    </section>
+
+    <section class="seccion-tarjetas">
+        <div class="tarjeta">
+            <h3>Titulo</h3>
+            <div class="precio">Bs<span>50</span></div>
+            <div class="precio-mes">/mo</div>
+            <ul class="lista-caracteristicas">
+                <li>List Item</li>
+                <li>List Item</li>
+                <li>List Item</li>
+                <li>List Item</li>
+                <li>List Item</li>
+            </ul>
+            <button class="btn-tarjeta">Button</button>
+        </div>
+
+        <div class="tarjeta tarjeta-central" id="lista-tareas">
+            <div class="tabla-tareas">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Titulo</h3>
+            <div class="precio">Bs<span>50</span></div>
+            <div class="precio-mes">/mo</div>
+            <ul class="lista-caracteristicas">
+                <li>Item 1</li>
+                <li>Item 2</li>
+                <li>Item 3</li>
+                <li>Item 4</li>
+                <li>Item 5</li>
+            </ul>
+            <button class="btn-tarjeta">Boton</button>
+        </div>
+    </section>
+    
+</body>
+
+</html>
