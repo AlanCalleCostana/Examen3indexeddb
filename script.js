@@ -21,8 +21,11 @@ window.onload = () => {
         db = e.target.result;
         console.log("Base abierta con exito");
         cargarUsuarios();
+        cargarUsuariosEnSelect();
 
         document.getElementById("agregar-usuario").addEventListener("click", agregarUsuario);
+        document.getElementById("agregar-tarea").addEventListener("click", agregarTarea);
+        document.getElementById("usuario-tarea").addEventListener("change", mostrarDescripcionUsuario);
     };
 
     request.onerror = (e) => {
@@ -126,5 +129,121 @@ function eliminarUsuario(e) {
     tx.oncomplete = () => {
         cargarUsuarios();
         cargarUsuariosEnSelect();
+    };
+}
+
+function actualizarTareasPorUsuario(usuarioActualizado) {
+    const tx = db.transaction("tareas", "readwrite");
+    const store = tx.objectStore("tareas");
+
+    store.openCursor().onsuccess = (e) => {
+        const cursor = e.target.result;
+        if (cursor) {
+            const tarea = cursor.value;
+            if (tarea.usuario === usuarioActualizado.nombre) {
+                tarea.descripcion = usuarioActualizado.descripcion;
+                store.put(tarea);
+            }
+            cursor.continue();
+        }
+    };
+
+    tx.oncomplete = mostrarTareas;
+}
+
+function cargarUsuariosEnSelect() {
+    const select = document.getElementById("usuario-tarea");
+    select.innerHTML = "<option value=''>Selecciona un usuario</option>";
+
+    const tx = db.transaction("usuarios", "readonly");
+    const store = tx.objectStore("usuarios");
+
+    store.openCursor().onsuccess = (e) => {
+        const cursor = e.target.result;
+        if (cursor) {
+            const option = document.createElement("option");
+            option.value = cursor.value.id;
+            option.textContent = cursor.value.nombre;
+            option.dataset.descripcion = cursor.value.descripcion;
+            select.appendChild(option);
+            cursor.continue();
+        }
+    };
+}
+
+function mostrarDescripcionUsuario() {
+    const select = document.getElementById("usuario-tarea");
+    const inputDesc = document.getElementById("descripcion-tarea");
+
+    const idUsuario = Number(select.value);
+    if (!idUsuario) {
+        inputDesc.value = "aqui la descripcion del usuario";
+        return;
+    }
+
+    const tx = db.transaction("usuarios", "readonly");
+    const store = tx.objectStore("usuarios");
+    const request = store.get(idUsuario);
+
+    request.onsuccess = () => {
+        if (request.result) {
+            inputDesc.value = request.result.descripcion;
+        }
+    };
+}
+
+function agregarTarea() {
+    const titulo = document.getElementById("titulo-tarea").value.trim();
+    const descripcion = document.getElementById("descripcion-tarea").value.trim();
+    const select = document.getElementById("usuario-tarea");
+    const idUsuario = Number(select.value);
+    const usuarioNombre = select.options[select.selectedIndex]?.textContent || "";
+
+    if (!titulo || !idUsuario) {
+        alert("Debes ingresar un título y seleccionar un usuario");
+        return;
+    }
+
+    const tx = db.transaction("tareas", "readwrite");
+    const store = tx.objectStore("tareas");
+    store.add({ titulo, descripcion, usuario: usuarioNombre });
+
+    tx.oncomplete = () => {
+        console.log("Tarea agregada correctamente");
+        document.getElementById("titulo-tarea").value = "";
+        mostrarTareas();
+    };
+}
+
+function mostrarTareas() {
+    const tbody = document.querySelector("#lista-tareas tbody");
+    tbody.innerHTML = "";
+
+    const tx = db.transaction("tareas", "readonly");
+    const store = tx.objectStore("tareas");
+
+    store.openCursor().onsuccess = (e) => {
+        const cursor = e.target.result;
+        if (cursor) {
+            const { id, titulo, descripcion } = cursor.value;
+
+            const fila = document.createElement("tr");
+            fila.innerHTML = `
+        <td>${titulo}</td>
+        <td>${descripcion}</td>
+        <td class="acciones">
+          <button class="btn-accion btn-actualizar" data-id="${id}">Actualizar</button>
+          <button class="btn-accion btn-eliminar" data-id="${id}">Borrar</button>
+        </td>
+      `;
+            tbody.appendChild(fila);
+
+            cursor.continue();
+        }
+    };
+
+    tx.oncomplete = () => {
+        document.querySelectorAll(".btn-eliminar").forEach(btn => btn.addEventListener("click", eliminarTarea));
+        document.querySelectorAll(".btn-actualizar").forEach(btn => btn.addEventListener("click", actualizarTarea));
     };
 }
