@@ -247,3 +247,89 @@ function mostrarTareas() {
         document.querySelectorAll(".btn-actualizar").forEach(btn => btn.addEventListener("click", actualizarTarea));
     };
 }
+
+function agregarTarea() {
+    const titulo = document.getElementById("titulo-tarea").value.trim();
+    const descripcion = document.getElementById("descripcion-tarea").value.trim();
+    const select = document.getElementById("usuario-tarea");
+    const idUsuario = Number(select.value);
+    const usuarioNombre = select.options[select.selectedIndex]?.textContent || "";
+
+    if (!titulo || !idUsuario) {
+        alert("Debes ingresar un titulo y seleccionar un usuario");
+        return;
+    }
+
+    const tx = db.transaction("tareas", "readwrite");
+    const store = tx.objectStore("tareas");
+    store.add({ titulo, descripcion, usuario: usuarioNombre });
+
+    tx.oncomplete = () => {
+        console.log("Tarea agregada correctamente");
+        document.getElementById("titulo-tarea").value = "";
+        mostrarTareas();
+    };
+}
+
+function mostrarTareas() {
+    const tbody = document.querySelector("#lista-tareas tbody");
+    tbody.innerHTML = "";
+
+    const tx = db.transaction("tareas", "readonly");
+    const store = tx.objectStore("tareas");
+
+    store.openCursor().onsuccess = (e) => {
+        const cursor = e.target.result;
+        if (cursor) {
+            const { id, titulo, descripcion } = cursor.value;
+
+            const fila = document.createElement("tr");
+            fila.innerHTML = `
+        <td>${titulo}</td>
+        <td>${descripcion}</td>
+        <td class="acciones">
+          <button class="btn-accion btn-actualizar" data-id="${id}">Actualizar</button>
+          <button class="btn-accion btn-eliminar" data-id="${id}">Borrar</button>
+        </td>
+      `;
+            tbody.appendChild(fila);
+
+            cursor.continue();
+        }
+    };
+
+    tx.oncomplete = () => {
+        document.querySelectorAll(".btn-eliminar").forEach(btn => btn.addEventListener("click", eliminarTarea));
+        document.querySelectorAll(".btn-actualizar").forEach(btn => btn.addEventListener("click", actualizarTarea));
+    };
+}
+
+function eliminarTarea(e) {
+    const id = Number(e.target.dataset.id);
+    const tx = db.transaction("tareas", "readwrite");
+    const store = tx.objectStore("tareas");
+    store.delete(id);
+    tx.oncomplete = mostrarTareas;
+}
+
+function actualizarTarea(e) {
+    const id = Number(e.target.dataset.id);
+    const tx = db.transaction("tareas", "readwrite");
+    const store = tx.objectStore("tareas");
+
+    const req = store.get(id);
+    req.onsuccess = () => {
+        const tarea = req.result;
+
+        const nuevoTitulo = prompt("Editar título:", tarea.titulo);
+        if (nuevoTitulo === null) return;
+        const nuevaDescripcion = prompt("Editar descripcion:", tarea.descripcion);
+        if (nuevaDescripcion === null) return;
+
+        tarea.titulo = nuevoTitulo.trim();
+        tarea.descripcion = nuevaDescripcion.trim();
+
+        store.put(tarea);
+        tx.oncomplete = mostrarTareas;
+    };
+}
