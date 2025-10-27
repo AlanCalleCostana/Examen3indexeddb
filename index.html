@@ -11,16 +11,16 @@
 
 <body>
     <header>
-        <div class="logo">aqui el lofo</div>
+        <div class="logo">{ CodeChallenge }</div>
         <nav>
             <ul>
-                <li><a href="#">Productos</a></li>
-                <li><a href="#">Soluciones</a></li>
+                <li><a href="#">Desafíos</a></li>
+                <li><a href="#">Ranking</a></li>
                 <li><a href="#">Comunidad</a></li>
                 <li><a href="#">Recursos</a></li>
-                <li><a href="#">Precios</a></li>
-                <li><a href="#">Contactos</a></li>
-                <li><a href="#">Enlace</a></li>
+                <li><a href="#">Premium</a></li>
+                <li><a href="#">Soporte</a></li>
+                <li><a href="#">Docs</a></li>
             </ul>
         </nav>
         <div class="botones-header">
@@ -30,38 +30,37 @@
     </header>
 
     <section class="hero">
-        <h1>Titulo</h1>
-        <p>Subtitulo</p>
+        <h1>Domina el Código</h1>
+        <p>Resuelve desafíos, aprende y conquista nuevas habilidades de programación</p>
     </section>
 
     <section class="seccion-formularios">
         <div class="formulario" id="form-usuarios">
-            <h3>Usuarios</h3>
+            <h3>Desarrolladores</h3>
 
             <div class="campo">
-                <label>Nombre</label>
+                <label>Nombre del Desarrollador</label>
                 <input type="text" id="nombre-usuario">
             </div>
 
             <div class="campo-botones">
                 <div class="campo">
-                    <label>Descripción</label>
+                    <label>Especialización</label>
                     <input type="text" id="descripcion-usuario">
                 </div>
                 <div class="botones-form">
                     <button class="btn-agregar" id="agregar-usuario">Agregar</button>
-                    <button class="btn-borrar" type="reset">Borrar</button>
+                    <button class="btn-borrar" type="reset">Limpiar</button>
                 </div>
             </div>
 
-            <!-- 🔽 contenedor scroll -->
             <div class="tabla-wrapper">
                 <div class="tabla-tareas" id="tabla-usuarios">
                     <table>
                         <thead>
                             <tr>
                                 <th>Nombre</th>
-                                <th>Descripción</th>
+                                <th>Especialización</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -71,47 +70,46 @@
             </div>
 
             <div class="divisor"></div>
-            <button class="btn-guardar" id="guardar-usuario">GUARDAR</button>
+            <button class="btn-guardar" id="guardar-usuario">GUARDAR DESARROLLADOR</button>
         </div>
 
         <div class="formulario" id="form-tareas">
-            <h3>Tareas</h3>
+            <h3>Desafíos de Código</h3>
             <div class="campo">
-                <label>Título</label>
-                <input type="text" id="titulo-tarea" placeholder="titulo">
+                <label>Título del Desafío</label>
+                <input type="text" id="titulo-tarea" placeholder="Ej: Algoritmo de Ordenamiento">
             </div>
             <div class="campo">
-                <label>Descripción</label>
-                <input type="text" id="descripcion-tarea" value="aqui la descripcion del usuario">
+                <label>Descripción del Problema</label>
+                <input type="text" id="descripcion-tarea" value="Descripción automática basada en desarrollador">
             </div>
             <div class="campo">
-                <label>Usuario</label>
+                <label>Asignar a Desarrollador</label>
                 <select id="usuario-tarea"></select>
             </div>
-            <button class="btn-agregar-grande" id="agregar-tarea">AGREGAR</button>
+            <button class="btn-agregar-grande" id="agregar-tarea">CREAR DESAFÍO</button>
         </div>
     </section>
 
-
     <section class="tabs">
-        <button>Mensual</button>
-        <button>Anual</button>
-        <button>Ninguno</button>
+        <button>Plan Mensual</button>
+        <button>Plan Anual</button>
+        <button>Gratis</button>
     </section>
 
     <section class="seccion-tarjetas">
         <div class="tarjeta">
-            <h3>Titulo</h3>
+            <h3>Básico</h3>
             <div class="precio">Bs<span>50</span></div>
-            <div class="precio-mes">/mo</div>
+            <div class="precio-mes">/mes</div>
             <ul class="lista-caracteristicas">
-                <li>List Item</li>
-                <li>List Item</li>
-                <li>List Item</li>
-                <li>List Item</li>
-                <li>List Item</li>
+                <li>100 Desafíos básicos</li>
+                <li>Soporte por email</li>
+                <li>Certificados digitales</li>
+                <li>Acceso a foros</li>
+                <li>Tutoriales en video</li>
             </ul>
-            <button class="btn-tarjeta">Button</button>
+            <button class="btn-tarjeta">Comenzar</button>
         </div>
 
         <div class="tarjeta tarjeta-central" id="lista-tareas">
@@ -119,8 +117,8 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Título</th>
-                            <th>Descripción</th>
+                            <th>Desafío</th>
+                            <th>Problema</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -130,54 +128,55 @@
         </div>
 
         <div class="tarjeta">
-            <h3>Titulo</h3>
-            <div class="precio">Bs<span>50</span></div>
-            <div class="precio-mes">/mo</div>
+            <h3>Premium</h3>
+            <div class="precio">Bs<span>150</span></div>
+            <div class="precio-mes">/mes</div>
             <ul class="lista-caracteristicas">
-                <li>Item 1</li>
-                <li>Item 2</li>
-                <li>Item 3</li>
-                <li>Item 4</li>
-                <li>Item 5</li>
+                <li>Desafíos ilimitados</li>
+                <li>Soporte prioritario 24/7</li>
+                <li>Proyectos reales</li>
+                <li>Mentorías personalizadas</li>
+                <li>Acceso a competencias</li>
             </ul>
-            <button class="btn-tarjeta">Boton</button>
+            <button class="btn-tarjeta">Actualizar</button>
         </div>
     </section>
 
     <section class="seccion-accordion">
-        <h2>Heading</h2>
-        <p>Subheading</p>
+        <h2>Preguntas Frecuentes</h2>
+        <p>Todo lo que necesitas saber sobre nuestra plataforma</p>
         <div class="accordion">
             <div class="accordion-item">
                 <div class="accordion-header">
-                    <h4>Title</h4>
+                    <h4>¿Cómo funcionan los desafíos de código?</h4>
                     <span>^</span>
                 </div>
                 <div class="accordion-body">
-                    Answer the frequently asked question in a simple sentence, a longish paragraph, or even in a list.
+                    Cada desafío presenta un problema de programación real que debes resolver usando el lenguaje de tu
+                    preferencia. Recibes retroalimentación instantánea y puntos por cada solución correcta.
                 </div>
             </div>
             <div class="accordion-item">
                 <div class="accordion-header">
-                    <h4>Title</h4>
+                    <h4>¿Qué lenguajes de programación están disponibles?</h4>
                     <span>v</span>
                 </div>
             </div>
             <div class="accordion-item">
                 <div class="accordion-header">
-                    <h4>Title</h4>
+                    <h4>¿Puedo obtener un certificado al completar desafíos?</h4>
                     <span>v</span>
                 </div>
             </div>
             <div class="accordion-item">
                 <div class="accordion-header">
-                    <h4>Title</h4>
+                    <h4>¿Cómo funciona el sistema de ranking?</h4>
                     <span>v</span>
                 </div>
             </div>
             <div class="accordion-item">
                 <div class="accordion-header">
-                    <h4>Title</h4>
+                    <h4>¿Hay una prueba gratuita disponible?</h4>
                     <span>v</span>
                 </div>
             </div>
@@ -186,48 +185,48 @@
 
     <footer>
         <div class="footer-columna">
-            <div class="logo">logo</div>
+            <div class="logo">{ CodeChallenge }</div>
             <div class="redes-sociales">
                 <a href="#" class="red-social">X</a>
-                <a href="#" class="red-social"></a>
-                <a href="#" class="red-social"></a>
-                <a href="#" class="red-social">algo</a>
+                <a href="#" class="red-social">Gh</a>
+                <a href="#" class="red-social">Li</a>
+                <a href="#" class="red-social">Dc</a>
             </div>
         </div>
         <div class="footer-columna">
-            <h4>Use cases</h4>
+            <h4>Recursos</h4>
             <ul>
-                <li><a href="#">UI design</a></li>
-                <li><a href="#">UX design</a></li>
-                <li><a href="#">Wireframing</a></li>
-                <li><a href="#">Diagramming</a></li>
-                <li><a href="#">Brainstorming</a></li>
-                <li><a href="#">Online whiteboard</a></li>
-                <li><a href="#">Team collaboration</a></li>
+                <li><a href="#">Algoritmos</a></li>
+                <li><a href="#">Estructuras de datos</a></li>
+                <li><a href="#">Retos diarios</a></li>
+                <li><a href="#">Tutoriales</a></li>
+                <li><a href="#">Documentación</a></li>
+                <li><a href="#">Blog técnico</a></li>
+                <li><a href="#">Guías de estudio</a></li>
             </ul>
         </div>
         <div class="footer-columna">
-            <h4>Explore</h4>
+            <h4>Plataforma</h4>
             <ul>
-                <li><a href="#">Design</a></li>
-                <li><a href="#">Prototyping</a></li>
-                <li><a href="#">Development features</a></li>
-                <li><a href="#">Design systems</a></li>
-                <li><a href="#">Collaboration features</a></li>
-                <li><a href="#">Design process</a></li>
-                <li><a href="#">FigJam</a></li>
+                <li><a href="#">Editor de código</a></li>
+                <li><a href="#">Depurador online</a></li>
+                <li><a href="#">Tests automáticos</a></li>
+                <li><a href="#">Proyectos colaborativos</a></li>
+                <li><a href="#">Sistema de versiones</a></li>
+                <li><a href="#">IDE integrado</a></li>
+                <li><a href="#">Sandbox virtual</a></li>
             </ul>
         </div>
         <div class="footer-columna">
-            <h4>Resources</h4>
+            <h4>Comunidad</h4>
             <ul>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">Best practices</a></li>
-                <li><a href="#">Colors</a></li>
-                <li><a href="#">Color wheel</a></li>
-                <li><a href="#">Support</a></li>
-                <li><a href="#">Developers</a></li>
-                <li><a href="#">Resource library</a></li>
+                <li><a href="#">Foro de discusión</a></li>
+                <li><a href="#">Eventos y webinars</a></li>
+                <li><a href="#">Competencias</a></li>
+                <li><a href="#">Ranking global</a></li>
+                <li><a href="#">Soporte técnico</a></li>
+                <li><a href="#">API para desarrolladores</a></li>
+                <li><a href="#">Centro de ayuda</a></li>
             </ul>
         </div>
     </footer>
