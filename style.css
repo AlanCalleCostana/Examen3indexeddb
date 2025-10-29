@@ -5,11 +5,12 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.5;
-    background-color: #f5f5f5;
-    color: #333;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #e0e0e0;
     overflow-x: hidden;
+    min-height: 100vh;
 }
 
 header {
@@ -17,15 +18,20 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 15px 30px;
-    background-color: white;
-    border-bottom: 1px solid #e0e0e0;
+    background: rgba(15, 12, 41, 0.95);
+    border-bottom: 2px solid #00d4ff;
     flex-wrap: wrap;
     gap: 15px;
+    backdrop-filter: blur(10px);
 }
 
 .logo {
     font-size: 24px;
     font-weight: bold;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 nav ul {
@@ -37,12 +43,13 @@ nav ul {
 
 nav a {
     text-decoration: none;
-    color: #666;
+    color: #b0b0b0;
     font-size: 14px;
+    transition: color 0.3s;
 }
 
 nav a:hover {
-    color: #333;
+    color: #00d4ff;
 }
 
 .botones-header {
@@ -52,21 +59,32 @@ nav a:hover {
 
 .btn-signin {
     padding: 8px 20px;
-    background-color: #e0e0e0;
-    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #00d4ff;
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
+    color: #00d4ff;
+    transition: all 0.3s;
+}
+
+.btn-signin:hover {
+    background: rgba(0, 212, 255, 0.2);
 }
 
 .btn-registrarse {
     padding: 8px 20px;
-    background-color: #333;
+    background: linear-gradient(135deg, #00d4ff, #7b2ff7);
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
+    transition: transform 0.3s;
+}
+
+.btn-registrarse:hover {
+    transform: translateY(-2px);
 }
 
 .hero {
@@ -76,18 +94,21 @@ nav a:hover {
     align-items: center;
     padding: 80px 20px;
     text-align: center;
-    background-color: #f0f0f0;
+    background: linear-gradient(135deg, rgba(15, 12, 41, 0.8), rgba(48, 43, 99, 0.6));
 }
 
 .hero h1 {
     font-size: 48px;
     margin-bottom: 10px;
-    color: #222;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7, #ff006e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .hero p {
     font-size: 18px;
-    color: #666;
+    color: #b0b0b0;
 }
 
 .seccion-formularios {
@@ -103,18 +124,22 @@ nav a:hover {
 }
 
 .formulario {
-    background-color: white;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    background: rgba(25, 22, 50, 0.9);
+    border: 1px solid #00d4ff;
+    border-radius: 12px;
     padding: 30px;
     width: 400px;
     flex: 1;
     max-width: 500px;
+    box-shadow: 0 8px 32px rgba(0, 212, 255, 0.2);
 }
 
 .formulario h3 {
     margin-bottom: 20px;
     font-size: 18px;
+    color: #00d4ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 .campo {
@@ -125,7 +150,7 @@ nav a:hover {
     display: block;
     margin-bottom: 5px;
     font-size: 14px;
-    color: #666;
+    color: #b0b0b0;
 }
 
 .campo-botones {
@@ -155,9 +180,19 @@ nav a:hover {
 .campo select {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    border: 1px solid #00d4ff;
+    border-radius: 6px;
     font-size: 14px;
+    background: rgba(15, 12, 41, 0.8);
+    color: #e0e0e0;
+    transition: border-color 0.3s;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: #7b2ff7;
+    box-shadow: 0 0 10px rgba(123, 47, 247, 0.3);
 }
 
 .botones-form {
@@ -175,36 +210,54 @@ nav a:hover {
 
 .btn-agregar {
     padding: 8px 20px;
-    background-color: #e0e0e0;
-    border: none;
+    background: rgba(0, 212, 255, 0.2);
+    border: 1px solid #00d4ff;
     border-radius: 4px;
     cursor: pointer;
+    color: #00d4ff;
+    transition: all 0.3s;
+}
+
+.btn-agregar:hover {
+    background: rgba(0, 212, 255, 0.4);
 }
 
 .btn-borrar {
     padding: 8px 20px;
-    background-color: #dc3545;
-    color: white;
-    border: none;
+    background: rgba(220, 53, 69, 0.3);
+    color: #ff4757;
+    border: 1px solid #ff4757;
     border-radius: 4px;
     cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-borrar:hover {
+    background: rgba(220, 53, 69, 0.5);
 }
 
 .btn-guardar,
 .btn-agregar-grande {
     width: 100%;
     padding: 15px;
-    background-color: #333;
+    background: linear-gradient(135deg, #00d4ff, #7b2ff7);
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     font-size: 16px;
     margin-top: 10px;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+.btn-guardar:hover,
+.btn-agregar-grande:hover {
+    transform: translateY(-2px);
 }
 
 .divisor {
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid rgba(0, 212, 255, 0.3);
     margin: 20px 0;
 }
 
@@ -219,17 +272,20 @@ nav a:hover {
 }
 
 .tabs button {
-    background: none;
-    border: none;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid transparent;
     padding: 10px 20px;
     cursor: pointer;
     font-size: 14px;
-    color: #666;
-    border-bottom: 2px solid transparent;
+    color: #b0b0b0;
+    border-radius: 6px;
+    transition: all 0.3s;
 }
 
 .tabs button:hover {
-    color: #333;
+    color: #00d4ff;
+    border-color: #00d4ff;
+    background: rgba(0, 212, 255, 0.2);
 }
 
 .seccion-tarjetas {
@@ -244,26 +300,32 @@ nav a:hover {
 }
 
 .tarjeta {
-    background-color: white;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    background: rgba(25, 22, 50, 0.9);
+    border: 1px solid #7b2ff7;
+    border-radius: 12px;
     padding: 30px;
     width: 280px;
     flex: 1;
     max-width: 350px;
     min-width: 280px;
     text-align: center;
+    box-shadow: 0 8px 32px rgba(123, 47, 247, 0.2);
 }
 
 .tarjeta h3 {
     margin-bottom: 20px;
     font-size: 18px;
+    color: #7b2ff7;
 }
 
 .precio {
     font-size: 48px;
     font-weight: bold;
     margin-bottom: 5px;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .precio span {
@@ -272,7 +334,7 @@ nav a:hover {
 
 .precio-mes {
     font-size: 14px;
-    color: #666;
+    color: #b0b0b0;
     margin-bottom: 20px;
 }
 
@@ -285,13 +347,14 @@ nav a:hover {
 .lista-caracteristicas li {
     padding: 8px 0;
     font-size: 14px;
-    color: #666;
+    color: #b0b0b0;
 }
 
 .lista-caracteristicas li:before {
-    content: "• ";
-    color: #999;
+    content: "▸ ";
+    color: #00d4ff;
     margin-right: 8px;
+    font-weight: bold;
 }
 
 .tarjeta-central {
@@ -299,13 +362,13 @@ nav a:hover {
     flex-direction: column;
     justify-content: flex-start;
     align-items: stretch;
-    background-color: #333;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(123, 47, 247, 0.1));
+    border: 2px solid #00d4ff;
     color: white;
     padding: 2px;
     height: 100%;
     min-height: 400px;
 }
-
 
 .tarjeta-central .lista-caracteristicas li {
     color: #ddd;
@@ -314,17 +377,22 @@ nav a:hover {
 .btn-tarjeta {
     width: 100%;
     padding: 12px;
-    background-color: #333;
+    background: linear-gradient(135deg, #7b2ff7, #00d4ff);
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     font-size: 14px;
+    transition: transform 0.3s;
+}
+
+.btn-tarjeta:hover {
+    transform: translateY(-2px);
 }
 
 .tarjeta-central .btn-tarjeta {
-    background-color: white;
-    color: #333;
+    background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+    color: white;
 }
 
 .seccion-accordion {
@@ -337,10 +405,11 @@ nav a:hover {
 .seccion-accordion h2 {
     font-size: 32px;
     margin-bottom: 10px;
+    color: #00d4ff;
 }
 
 .seccion-accordion>p {
-    color: #666;
+    color: #b0b0b0;
     margin-bottom: 30px;
 }
 
@@ -350,11 +419,17 @@ nav a:hover {
 }
 
 .accordion-item {
-    background-color: white;
-    border: 1px solid #e0e0e0;
-    border-radius: 4px;
+    background: rgba(25, 22, 50, 0.9);
+    border: 1px solid #7b2ff7;
+    border-radius: 8px;
     margin-bottom: 10px;
     padding: 20px;
+    transition: all 0.3s;
+}
+
+.accordion-item:hover {
+    border-color: #00d4ff;
+    box-shadow: 0 4px 16px rgba(0, 212, 255, 0.2);
 }
 
 .accordion-header {
@@ -367,11 +442,17 @@ nav a:hover {
 .accordion-header h4 {
     font-size: 16px;
     font-weight: normal;
+    color: #e0e0e0;
+}
+
+.accordion-header span {
+    color: #00d4ff;
+    font-size: 18px;
 }
 
 .accordion-body {
     margin-top: 15px;
-    color: #666;
+    color: #b0b0b0;
     font-size: 14px;
     line-height: 1.6;
 }
@@ -380,8 +461,8 @@ footer {
     display: flex;
     justify-content: space-around;
     padding: 50px 30px;
-    background-color: white;
-    border-top: 1px solid #e0e0e0;
+    background: rgba(15, 12, 41, 0.95);
+    border-top: 2px solid #00d4ff;
     flex-wrap: wrap;
     gap: 40px;
 }
@@ -394,6 +475,7 @@ footer {
 .footer-columna h4 {
     margin-bottom: 20px;
     font-size: 16px;
+    color: #00d4ff;
 }
 
 .footer-columna ul {
@@ -406,12 +488,13 @@ footer {
 
 .footer-columna a {
     text-decoration: none;
-    color: #666;
+    color: #b0b0b0;
     font-size: 14px;
+    transition: color 0.3s;
 }
 
 .footer-columna a:hover {
-    color: #333;
+    color: #00d4ff;
 }
 
 .redes-sociales {
@@ -423,26 +506,32 @@ footer {
 .red-social {
     width: 30px;
     height: 30px;
-    background-color: #333;
+    background: linear-gradient(135deg, #00d4ff, #7b2ff7);
     color: white;
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 4px;
+    border-radius: 6px;
     text-decoration: none;
     font-size: 16px;
+    transition: transform 0.3s;
+}
+
+.red-social:hover {
+    transform: translateY(-3px);
 }
 
 .tabla-tareas {
-    background-color: white;
+    background: rgba(15, 12, 41, 0.8);
     border-radius: 8px;
     overflow: hidden;
     margin-top: 20px;
-    color: #333;
+    color: #e0e0e0;
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
+    border: 1px solid #00d4ff;
 }
 
 .tabla-tareas table {
@@ -453,7 +542,7 @@ footer {
 }
 
 .tabla-tareas thead {
-    background-color: #f2f2f2;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(123, 47, 247, 0.2));
     position: sticky;
     top: 0;
     z-index: 1;
@@ -463,8 +552,16 @@ footer {
 .tabla-tareas td {
     padding: 14px 10px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.2);
     font-size: 0.95rem;
+}
+
+.tabla-tareas th {
+    color: #00d4ff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
 }
 
 .tabla-tareas tr:last-child td {
@@ -472,7 +569,7 @@ footer {
 }
 
 .tabla-tareas tr:hover {
-    background-color: #f9f9f9;
+    background: rgba(0, 212, 255, 0.1);
 }
 
 .tabla-tareas td.acciones {
@@ -483,53 +580,47 @@ footer {
 }
 
 .btn-accion {
-    border-radius: 4px;
+    border-radius: 6px;
     padding: 6px 10px;
     cursor: pointer;
     font-size: 0.85rem;
     transition: all 0.2s ease-in-out;
     white-space: nowrap;
+    border: 1px solid;
 }
 
 .btn-actualizar {
-    background-color: white;
-    color: black;
+    background: rgba(0, 212, 255, 0.2);
+    color: #00d4ff;
+    border-color: #00d4ff;
 }
 
 .btn-actualizar:hover {
-    background-color: #217dbb;
+    background: rgba(0, 212, 255, 0.4);
+    transform: translateY(-2px);
 }
 
 .btn-eliminar {
-    background-color: #e74c3c;
-    color: white;
+    background: rgba(255, 71, 87, 0.2);
+    color: #ff4757;
+    border-color: #ff4757;
 }
 
 .btn-eliminar:hover {
-    background-color: #c0392b;
-}
-
-.tarjeta-central {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: stretch;
-    background-color: #333;
-    color: white;
-    padding: 2px;
-    height: 100%;
-    min-height: 400px;
+    background: rgba(255, 71, 87, 0.4);
+    transform: translateY(-2px);
 }
 
 #tabla-usuarios {
-    background-color: white;
+    background: rgba(15, 12, 41, 0.8);
     border-radius: 8px;
     overflow: hidden;
     margin-top: 20px;
-    color: #333;
+    color: #e0e0e0;
     width: 100%;
     display: flex;
     flex-direction: column;
+    border: 1px solid #00d4ff;
 }
 
 #tabla-usuarios table {
@@ -539,7 +630,7 @@ footer {
 }
 
 #tabla-usuarios thead {
-    background-color: #f2f2f2;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(123, 47, 247, 0.2));
     position: sticky;
     top: 0;
     z-index: 1;
@@ -549,8 +640,16 @@ footer {
 #tabla-usuarios td {
     padding: 14px 10px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.2);
     font-size: 0.95rem;
+}
+
+#tabla-usuarios th {
+    color: #00d4ff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
 }
 
 #tabla-usuarios tr:last-child td {
@@ -558,7 +657,7 @@ footer {
 }
 
 #tabla-usuarios tr:hover {
-    background-color: #f9f9f9;
+    background: rgba(0, 212, 255, 0.1);
 }
 
 #tabla-usuarios td.acciones {
@@ -567,10 +666,24 @@ footer {
     align-items: center;
     gap: 8px;
 }
+
 .tabla-wrapper {
-  max-height: 250px
-  overflow-y: auto;
-  margin-top: 10px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    margin-top: 10px;
+    border: 1px solid #00d4ff;
+    border-radius: 8px;
+}
+
+.tabla-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.tabla-wrapper::-webkit-scrollbar-track {
+    background: rgba(15, 12, 41, 0.5);
+}
+
+.tabla-wrapper::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+    border-radius: 4px;
 }
